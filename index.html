@@ -191,7 +191,7 @@ function togSenha(){const i=$('#lg-s');if(i)i.type=i.type==='password'?'text':'p
 async function renderLogin(tab){
   U=null;pararCam();clearInterval(kTimer);LG.tab=tab||LG.tab;
   const em=LG.tab==='email',tab1=lsGet('scanid_tablet')==='1';
-  $('#app').innerHTML='<div class="lg"><div class="lg-l"><div class="lg-flag">🇧🇷</div><div class="lg-form"><div class="lg-logo">'+(S.cfg.logo?'<img src="'+S.cfg.logo+'" style="height:90px">':logoSvg())+'</div><div class="lg-t">Scan ID - Acesso ao Sistema</div>'+
+  $('#app').innerHTML='<div class="lg"><div class="lg-l"><div class="lg-flag"><svg viewBox="0 0 30 21" width="32" height="22"><rect width="30" height="21" rx="2" fill="#2a9d3f"/><path d="M15 2.5L27 10.5 15 18.5 3 10.5z" fill="#ffd400"/><circle cx="15" cy="10.5" r="4.6" fill="#1c3d8f"/></svg></div><div class="lg-form"><div class="lg-logo">'+(S.cfg.logo?'<img src="'+S.cfg.logo+'" style="height:90px">':logoSvg())+'</div><div class="lg-t">Scan ID - Acesso ao Sistema</div>'+
   '<div class="lg-rad"><label><input type="radio" name="lgt" '+(em?'checked':'')+' onclick="renderLogin(\'email\')"> E-mail</label><label><input type="radio" name="lgt" '+(em?'':'checked')+' onclick="renderLogin(\'cpf\')"> Funcionário usando o CPF</label></div>'+
   '<div class="lg-f">'+(em?ICO.mail:ICO.user)+'<input id="lg-u" '+(em?'type="email" placeholder="usuario@empresa.com"':'inputmode="numeric" placeholder="CPF (somente números)"')+' autocomplete="off"></div>'+
   '<div class="lg-f">'+ICO.lock+'<input id="lg-s" type="password" placeholder="'+(em?'Senha':'PIN')+'" autocomplete="off">'+ICO.eye+'</div>'+
