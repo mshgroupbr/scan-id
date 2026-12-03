@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1b1a19">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
 <style>
-:root{--bg:#f4f1ec;--card:#fff;--ink:#1b1a19;--mut:#7a746b;--line:#e5dfd6;--dk:#1b1a19;--ac:#d98a1f;--ac2:#b36d0d;--ok:#1d9e75;--er:#d64545;--wn:#e0a100;--bl:#3b6fd4}
+:root{--bg:#f2f5f3;--card:#fff;--ink:#1b1f1d;--mut:#6f7b75;--line:#dfe6e2;--dk:#0c2a1b;--ac:#17874f;--ac2:#0f6b3c;--ok:#1d9e75;--er:#d64545;--wn:#e0a100;--bl:#3b6fd4}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 button{font-family:inherit;cursor:pointer}
@@ -29,7 +29,7 @@ h2{margin:0 0 10px;font-size:18px}h3{margin:0 0 8px;font-size:15px}
 .chip{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700;background:#eee;color:#555}
 .chip.ok{background:#dff3ea;color:#127455}.chip.er{background:#fbe0e0;color:#a52a2a}.chip.wn{background:#fbf0cc;color:#8a6500}.chip.bl{background:#dde7fb;color:#2750a8}
 /* kiosk */
-#kiosk{position:fixed;inset:0;background:radial-gradient(circle at 20% 10%,#2c2a28,#141312);color:#fff;display:flex;flex-direction:column}
+#kiosk{position:fixed;inset:0;background:radial-gradient(circle at 20% 10%,#0f4a2c,#06160d);color:#fff;display:flex;flex-direction:column}
 .k-top{display:flex;justify-content:space-between;align-items:center;padding:18px 26px}
 .k-brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px;letter-spacing:.3px}
 .k-brand img{height:42px;border-radius:8px}.k-brand small{display:block;font-size:12px;font-weight:500;color:#b9b2a8}
@@ -46,7 +46,7 @@ h2{margin:0 0 10px;font-size:18px}h3{margin:0 0 8px;font-size:15px}
 .k-cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
 .k-count{position:absolute;inset:auto 0 18px 0;text-align:center;font-size:20px;font-weight:700;text-shadow:0 2px 6px #000}
 .k-res{text-align:center}.k-res img{width:min(260px,60vw);aspect-ratio:3/4;object-fit:cover;border-radius:18px;border:3px solid var(--ok);transform:scaleX(-1)}
-.k-res .nm{font-size:30px;font-weight:800;margin-top:12px}.k-res .tp{font-size:22px;color:var(--ac);font-weight:700}.k-res .hr{font-size:48px;font-weight:800}
+.k-res .nm{font-size:30px;font-weight:800;margin-top:12px}.k-res .tp{font-size:22px;color:#3ddc97;font-weight:700}.k-res .hr{font-size:48px;font-weight:800}
 /* admin */
 .top{background:var(--dk);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20}
 .top img{height:30px;border-radius:6px}.top b{font-size:16px}.top small{color:#b9b2a8;display:block;font-size:11px}.top .sp{flex:1}
@@ -61,8 +61,25 @@ td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}tr.
 .kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}.kpi b{font-size:26px;display:block}.kpi span{font-size:12px;color:var(--mut)}
 .modal{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;z-index:60;padding:14px}
 .modal>div{background:#fff;border-radius:16px;padding:18px;width:min(560px,100%);max-height:92vh;overflow:auto}
-.login{min-height:100%;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at 20% 10%,#2c2a28,#141312)}
-.login .box{background:#fff;border-radius:18px;padding:22px;width:min(420px,100%)}
+.lg{display:flex;min-height:100vh;font-family:'Poppins','DM Sans',sans-serif;background:#fff}
+.lg-l{flex:1;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;position:relative}
+.lg-flag{position:absolute;top:18px;left:18px;background:#f3f5f4;border-radius:10px;padding:8px 11px;font-size:20px;line-height:1}
+.lg-form{width:min(430px,100%)}
+.lg-logo{display:flex;justify-content:center;margin-bottom:38px}
+.lg-t{text-align:center;font-size:20px;font-weight:500;margin-bottom:28px;color:#222}
+.lg-rad{display:flex;justify-content:space-between;gap:10px;margin-bottom:14px}
+.lg-rad label{display:flex;align-items:center;gap:8px;margin:0;text-transform:none;font-size:14px;color:#333;font-weight:400;letter-spacing:0;cursor:pointer}
+.lg-rad input{width:auto;accent-color:#17874f;padding:0}
+.lg-f{display:flex;align-items:center;gap:12px;border-bottom:1.5px solid #d9dedb;padding:4px;margin-bottom:10px}
+.lg-f input{border:0;padding:12px 4px;font-size:16px;background:transparent;border-radius:0;font-family:inherit}
+.lg-f svg{flex:0 0 22px;color:#6b7a73}.lg-f .eye{cursor:pointer}
+.lg-forg{text-align:right;margin:16px 0 28px}.lg-forg a{color:#14573a;font-size:14px;cursor:pointer}
+.lg-btn{margin:0 auto;border:0;border-radius:99px;padding:16px 48px;font-size:17px;font-weight:600;font-family:inherit;color:#fff;background:linear-gradient(135deg,#0f6b3c,#1fa564);box-shadow:0 10px 22px #0f6b3c55;display:flex;align-items:center;gap:12px}
+.lg-alt{margin-top:26px;text-align:center}.lg-alt a{color:#14573a;font-size:13px;cursor:pointer;text-decoration:underline}
+.lg-r{flex:1;position:relative;overflow:hidden;color:#fff;background:linear-gradient(180deg,#073a20 0%,#0a5a30 55%,#0a3b28 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 40px}
+.lg-r svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.lg-r .tx{position:relative;margin-top:120px}.lg-r h1{font-size:54px;font-weight:600;margin:0 0 14px}.lg-r p{margin:0;font-size:18px;line-height:1.45;color:#dff5e8;max-width:340px}
+@media(max-width:800px){.lg-r{display:none}}
 .seg{display:flex;background:#f1ede6;border-radius:10px;padding:3px;margin-bottom:8px}.seg button{flex:1;border:0;background:none;padding:9px;border-radius:8px;font-weight:700;font-size:13px}.seg button.on{background:#fff;box-shadow:0 1px 3px #0002}
 .dia{display:grid;grid-template-columns:78px 1fr 1fr 1fr 1fr;gap:6px;align-items:center;margin-bottom:6px}.dia input{padding:7px 6px;font-size:13px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;z-index:99;max-width:90vw}
@@ -98,7 +115,7 @@ B.child('horarios').on('value',s=>{S.hor=s.val()||{};refresh()});
 B.child('feriados').on('value',s=>{S.fer=s.val()||{};refresh()});
 B.child('config').on('value',s=>{Object.assign(S.cfg,s.val()||{});refresh()});
 let _rf=null;function refresh(){clearTimeout(_rf);_rf=setTimeout(()=>{if(U&&U.perfil!=='kiosk'&&window.onData)window.onData();const b=$('#brand-logo');if(b)b.innerHTML=logoHtml()},150)}
-function logoHtml(){return S.cfg.logo?'<img src="'+S.cfg.logo+'">':'<span style="font-size:26px">🕘</span>'}
+function logoHtml(){return S.cfg.logo?'<img src="'+S.cfg.logo+'">':markSvg('#fff')}
 
 /* ---- KIOSK ---- */
 let K={pin:''};
@@ -156,54 +173,75 @@ async function kCamera(f,seq,dia){
 }
 
 /* ---- LOGIN ---- */
-let LG={tab:'gerente',gers:[]};
+let LG={tab:'email'};
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+const ICO={mail:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',lock:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor"/></svg>',user:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',eye:'<svg class="eye" onclick="togSenha()" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',scan:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/><path d="M8 12h8" stroke-width="1.5"/></svg>'};
+function logoSvg(){return '<svg viewBox="0 0 320 96" width="300" height="90"><text x="0" y="72" font-family="Poppins,sans-serif" font-weight="700" font-size="76" fill="#343a46" textLength="190" lengthAdjust="spacingAndGlyphs">Scan</text><g fill="none" stroke="#343a46" stroke-width="5" stroke-linecap="round"><path d="M206 30V12h18M310 30V12h-18M206 66v18h18M310 66v18h-18" transform="translate(-2 0)"/></g><text x="226" y="70" font-family="Poppins,sans-serif" font-weight="800" font-size="62" fill="#c4122f" textLength="76" lengthAdjust="spacingAndGlyphs">ID</text><path d="M212 50H304" stroke="#343a46" stroke-width="3.5" stroke-linecap="round"/></svg>'}
+function markSvg(c){return '<svg viewBox="0 0 40 40" width="34" height="34"><g fill="none" stroke="'+c+'" stroke-width="3" stroke-linecap="round"><path d="M4 13V5h8M36 13V5h-8M4 27v8h8M36 27v8h-8"/><path d="M9 20h22" stroke-width="2"/></g><text x="20" y="26" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="15" fill="'+c+'">ID</text></svg>'}
+function bgSvg(){
+  let s='<svg class="bg" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#2cff9a" stop-opacity="0"/><stop offset=".5" stop-color="#b9ffe0"/><stop offset="1" stop-color="#2cff9a" stop-opacity="0"/></linearGradient><linearGradient id="fp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6ffe9"/><stop offset="1" stop-color="#2fd08a"/></linearGradient></defs>';
+  for(let i=0;i<44;i++){const x=14+i*13.2,h=20+Math.abs(Math.sin(i*1.7)*70)+Math.abs(Math.cos(i*.6)*40);s+='<rect x="'+x+'" y="'+(235-h/2)+'" width="4" height="'+h+'" rx="2" fill="#3dffa6" opacity="'+(0.22+Math.abs(Math.sin(i))*.4)+'"/>'}
+  for(let r=10;r<=125;r+=11){const rx=r*.82,ry=r*1.05,len=Math.PI*(rx+ry);s+='<ellipse cx="300" cy="190" rx="'+rx+'" ry="'+ry+'" fill="none" stroke="url(#fp)" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="'+(len*.42).toFixed(0)+' '+(len*.08).toFixed(0)+' '+(len*.2).toFixed(0)+' '+(len*.06).toFixed(0)+'" stroke-dashoffset="'+(r*7)+'" opacity=".9"/>'}
+  s+='<rect x="0" y="232" width="600" height="3" fill="url(#gl)"/><rect x="0" y="226" width="600" height="14" fill="url(#gl)" opacity=".18"/>';
+  for(let i=0;i<14;i++){const y=700+i*14,a=.12+i*.045;s+='<path d="M0 '+y+' Q150 '+(y-55+i*3)+' 300 '+y+' T600 '+y+'" fill="none" stroke="#4ff0c0" stroke-width="1" opacity="'+Math.min(a,.7).toFixed(2)+'"/>'}
+  for(let i=0;i<16;i++){const x=i*40;s+='<path d="M'+x+' 900 Q'+(x+20)+' 760 '+(x+60)+' 690" fill="none" stroke="#4ff0c0" stroke-width="1" opacity=".22"/>'}
+  return s+'</svg>';
+}
+function togSenha(){const i=$('#lg-s');if(i)i.type=i.type==='password'?'text':'password'}
 async function renderLogin(tab){
   U=null;pararCam();clearInterval(kTimer);LG.tab=tab||LG.tab;
-  if(!LG.gers.length){try{const s=await db.ref('gestao_gerentes').once('value');LG.gers=Object.values(s.val()||{}).filter(g=>/texas/i.test(g.unidade||''))}catch(e){}}
-  const t=LG.tab,primeiro=!S.cfg.masterSenha;
-  let f='';
-  if(t==='gerente')f='<label>Gerente</label><select id="lg-n">'+LG.gers.map(g=>'<option>'+esc(g.nome)+'</option>').join('')+'</select><label>Senha</label><input id="lg-s" type="password" inputmode="numeric" autocomplete="off">';
-  else if(t==='master')f=primeiro?'<div class="mut">Primeiro acesso: defina a senha Master do Scan ID.</div><label>Nova senha</label><input id="lg-s" type="password" autocomplete="off"><label>Repita a senha</label><input id="lg-s2" type="password" autocomplete="off">':'<label>Senha Master</label><input id="lg-s" type="password" autocomplete="off">';
-  else f='<label>Matrícula</label><input id="lg-m" inputmode="numeric" autocomplete="off"><label>PIN</label><input id="lg-s" type="password" inputmode="numeric" autocomplete="off">';
-  $('#app').innerHTML='<div class="login"><div class="box"><div style="text-align:center;margin-bottom:10px"><div id="brand-logo" style="font-size:30px">'+logoHtml()+'</div><h2 style="margin:4px 0 0">Scan ID</h2><div class="mut">Texas Country Bar</div></div>'+
-  '<div class="seg">'+[['gerente','Gerente'],['master','Master'],['colab','Colaborador']].map(a=>'<button class="'+(t===a[0]?'on':'')+'" onclick="renderLogin(\''+a[0]+'\')">'+a[1]+'</button>').join('')+'</div>'+f+
-  '<button class="btn ac" style="width:100%;margin-top:14px" onclick="doLogin()">Entrar</button><button class="btn gh" style="width:100%;margin-top:8px" onclick="renderKiosk()">← Voltar ao ponto</button></div></div>';
-  const s=$('#lg-s');if(s)s.addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+  const em=LG.tab==='email',tab1=lsGet('scanid_tablet')==='1';
+  $('#app').innerHTML='<div class="lg"><div class="lg-l"><div class="lg-flag">🇧🇷</div><div class="lg-form"><div class="lg-logo">'+(S.cfg.logo?'<img src="'+S.cfg.logo+'" style="height:90px">':logoSvg())+'</div><div class="lg-t">Scan ID - Acesso ao Sistema</div>'+
+  '<div class="lg-rad"><label><input type="radio" name="lgt" '+(em?'checked':'')+' onclick="renderLogin(\'email\')"> E-mail</label><label><input type="radio" name="lgt" '+(em?'':'checked')+' onclick="renderLogin(\'cpf\')"> Funcionário usando o CPF</label></div>'+
+  '<div class="lg-f">'+(em?ICO.mail:ICO.user)+'<input id="lg-u" '+(em?'type="email" placeholder="usuario@empresa.com"':'inputmode="numeric" placeholder="CPF (somente números)"')+' autocomplete="off"></div>'+
+  '<div class="lg-f">'+ICO.lock+'<input id="lg-s" type="password" placeholder="'+(em?'Senha':'PIN')+'" autocomplete="off">'+ICO.eye+'</div>'+
+  '<div class="lg-forg"><a onclick="toast(\'Peça ao gerente ou ao Master para redefinir sua senha.\')">Esqueceu a senha?</a></div>'+
+  '<button class="lg-btn" onclick="doLogin()">Entrar '+ICO.scan+'</button>'+
+  '<div class="lg-alt"><a onclick="modoTablet()">'+(tab1?'Voltar ao ponto (tablet)':'Usar este aparelho como tablet de ponto')+'</a>'+(S.__semMaster?'<br><br><a onclick="primeiroAcesso()">Primeiro acesso: criar Master</a>':'')+'</div></div></div>'+
+  '<div class="lg-r">'+bgSvg()+'<div class="tx"><h1>Scan ID</h1><p>Soluções inteligentes em identificação e controle de acesso</p></div></div></div>';
+  ['lg-u','lg-s'].forEach(id=>{const e=$('#'+id);if(e)e.addEventListener('keydown',ev=>{if(ev.key==='Enter')doLogin()})});
+  try{const s=await B.child('usuarios').once('value'),us=Object.values(s.val()||{});S.__semMaster=!us.some(u=>u.perfil==='master');if(S.__semMaster&&$('.lg-alt')&&!$('.lg-alt a:nth-of-type(2)'))$('.lg-alt').insertAdjacentHTML('beforeend','<br><br><a onclick="primeiroAcesso()">Primeiro acesso: criar Master</a>')}catch(e){}
+}
+function modoTablet(){lsSet('scanid_tablet','1');renderKiosk()}
+function primeiroAcesso(){
+  modal('<h2>Criar usuário Master</h2><div class="mut">O Master gerencia tudo e cria os acessos dos gerentes.</div><label>Nome</label><input id="u-n"><label>E-mail</label><input id="u-e" type="email"><label>Senha (mín. 4)</label><input id="u-s" type="password"><div class="row" style="margin-top:14px"><button class="btn ac" onclick="criarMaster()">Criar</button><button class="btn gh" onclick="fechaModal()">Cancelar</button></div>');
+}
+async function criarMaster(){
+  const n=$('#u-n').value.trim(),e=$('#u-e').value.trim().toLowerCase(),s=$('#u-s').value;
+  if(!n||!/.+@.+\..+/.test(e)||s.length<4){toast('Preencha nome, e-mail válido e senha (mín. 4)');return}
+  const c=await B.child('usuarios').once('value');if(Object.values(c.val()||{}).some(u=>u.perfil==='master')){toast('Já existe um Master');fechaModal();return}
+  await B.child('usuarios').push({nome:n,email:e,senha:s,perfil:'master'});fechaModal();toast('Master criado. Faça login.');renderLogin('email');
 }
 async function doLogin(){
-  const t=LG.tab,sv=($('#lg-s')||{}).value||'';
-  if(t==='gerente'){
-    const n=$('#lg-n').value,g=LG.gers.find(x=>x.nome===n);
-    if(!g||String(g.senha)!==sv){toast('Senha incorreta');return}
-    U={perfil:'gerente',nome:n};
-  }else if(t==='master'){
-    if(!S.cfg.masterSenha){
-      if(sv.length<4){toast('Mínimo 4 caracteres');return}
-      if(sv!==$('#lg-s2').value){toast('As senhas não conferem');return}
-      await B.child('config/masterSenha').set(sv);S.cfg.masterSenha=sv;
-    }else if(sv!==S.cfg.masterSenha){toast('Senha incorreta');return}
-    U={perfil:'master',nome:'Master'};
+  const u=($('#lg-u')||{}).value||'',sv=($('#lg-s')||{}).value||'';
+  if(!u||!sv){toast('Informe usuário e senha');return}
+  if(LG.tab==='email'){
+    const s=await B.child('usuarios').once('value'),us=Object.keys(s.val()||{}).map(k=>Object.assign({id:k},s.val()[k]));
+    const x=us.find(a=>String(a.email).toLowerCase()===u.trim().toLowerCase()&&String(a.senha)===sv);
+    if(!x){toast('E-mail ou senha incorretos');return}
+    U={perfil:x.perfil,nome:x.nome,uid:x.id};
   }else{
-    const m=$('#lg-m').value.trim(),f=Object.values(S.fun).find(x=>x.ativo!==false&&String(x.matricula)===m&&String(x.pin)===sv);
-    if(!f){toast('Matrícula ou PIN incorretos');return}
+    const c=u.replace(/\D/g,''),f=Object.values(S.fun).find(x=>x.ativo!==false&&String(x.cpf||'').replace(/\D/g,'')===c&&c&&String(x.pin)===sv);
+    if(!f){toast('CPF ou PIN incorretos');return}
     U={perfil:'colab',nome:f.nome,fid:f.id};
   }
   audit('login '+U.perfil);renderShell();
 }
-function sair(){U=null;renderKiosk()}
+function boot(){if(lsGet('scanid_tablet')==='1')renderKiosk();else renderLogin()}
+function sair(){U=null;boot()}
 
 /* ---- SHELL ---- */
 let TAB='painel';
 function renderShell(){
   const adm=U.perfil!=='colab';
-  const tabs=adm?[['painel','Painel'],['espelho','Espelho de ponto'],['incons','Inconsistências'],['func','Funcionários'],['hor','Horários'],['fer','Feriados']].concat(U.perfil==='master'?[['cfg','Configurações'],['aud','Auditoria']]:[]):[['espelho','Meu espelho']];
+  const tabs=adm?[['painel','Painel'],['espelho','Espelho de ponto'],['incons','Inconsistências'],['func','Funcionários'],['hor','Horários'],['fer','Feriados']].concat(U.perfil==='master'?[['users','Usuários'],['cfg','Configurações'],['aud','Auditoria']]:[]):[['espelho','Meu espelho']];
   if(!tabs.find(t=>t[0]===TAB))TAB=tabs[0][0];
   $('#app').innerHTML='<div class="top"><span id="brand-logo">'+logoHtml()+'</span><div><b>Scan ID</b><small>Texas Country Bar</small></div><div class="sp"></div><small>'+esc(U.nome)+' · '+U.perfil+'</small><button class="btn gh sm" onclick="sair()">Sair</button></div>'+
   '<div class="tabs">'+tabs.map(t=>'<button class="'+(TAB===t[0]?'on':'')+'" onclick="goTab(\''+t[0]+'\')">'+t[1]+'</button>').join('')+'</div><div class="wrap" id="view"></div>';
   renderTab();
 }
 function goTab(t){TAB=t;renderShell()}
-function renderTab(){const f={painel:vPainel,espelho:vEspelho,incons:vIncons,func:vFunc,hor:vHor,fer:vFer,cfg:vCfg,aud:vAud}[TAB];if(f)f()}
+function renderTab(){const f={painel:vPainel,espelho:vEspelho,incons:vIncons,func:vFunc,hor:vHor,fer:vFer,cfg:vCfg,aud:vAud,users:vUsers}[TAB];if(f)f()}
 window.onData=()=>{if(!$('#mdl')&&['func','hor','fer','cfg'].indexOf(TAB)>=0&&!document.activeElement.matches('input,select,textarea'))renderTab()};
 
 /* ---- CÁLCULO ---- */
@@ -277,11 +315,11 @@ function editFunc(id){
   const f=id?S.fun[id]:{ativo:true,matricula:String(Math.max(0,...Object.values(S.fun).map(x=>+x.matricula||0))+1),pin:''};
   modal('<h2>'+(id?'Editar':'Novo')+' funcionário</h2><label>Nome completo</label><input id="f-n" value="'+esc(f.nome)+'"><div class="row"><div><label>Matrícula</label><input id="f-m" value="'+esc(f.matricula)+'"></div><div><label>PIN (3 a 8 dígitos)</label><input id="f-p" inputmode="numeric" value="'+esc(f.pin)+'"></div></div>'+
   '<div class="row"><div><label>Cargo</label><input id="f-c" value="'+esc(f.cargo)+'"></div><div><label>Setor</label><input id="f-s" value="'+esc(f.setor)+'"></div></div><div class="row"><div><label>Horário</label><select id="f-h"><option value="">— sem horário —</option>'+Object.keys(S.hor).map(k=>'<option value="'+k+'"'+(f.horarioId===k?' selected':'')+'>'+esc(S.hor[k].nome)+'</option>').join('')+'</select></div><div><label>Admissão</label><input id="f-a" type="date" value="'+esc(f.admissao)+'"></div></div>'+
-  '<div class="row"><div><label>CPF (opcional)</label><input id="f-cpf" value="'+esc(f.cpf)+'"></div><div><label>Situação</label><select id="f-at"><option value="1"'+(f.ativo!==false?' selected':'')+'>Ativo</option><option value="0"'+(f.ativo===false?' selected':'')+'>Inativo</option></select></div></div>'+
+  '<div class="row"><div><label>CPF (usado no login do colaborador)</label><input id="f-cpf" value="'+esc(f.cpf)+'"></div><div><label>Situação</label><select id="f-at"><option value="1"'+(f.ativo!==false?' selected':'')+'>Ativo</option><option value="0"'+(f.ativo===false?' selected':'')+'>Inativo</option></select></div></div>'+
   '<div class="row" style="margin-top:14px"><button class="btn ac" onclick="saveFunc(\''+(id||'')+'\')">Salvar</button><button class="btn gh" onclick="fechaModal()">Cancelar</button></div>');
 }
 async function saveFunc(id){
-  const o={nome:$('#f-n').value.trim(),matricula:$('#f-m').value.trim(),pin:$('#f-p').value.trim(),cargo:$('#f-c').value.trim(),setor:$('#f-s').value.trim(),horarioId:$('#f-h').value,admissao:$('#f-a').value,cpf:$('#f-cpf').value.trim(),ativo:$('#f-at').value==='1'};
+  const o={nome:$('#f-n').value.trim(),matricula:$('#f-m').value.trim(),pin:$('#f-p').value.trim(),cargo:$('#f-c').value.trim(),setor:$('#f-s').value.trim(),horarioId:$('#f-h').value,admissao:$('#f-a').value,cpf:$('#f-cpf').value.replace(/\D/g,''),ativo:$('#f-at').value==='1'};
   if(!o.nome||!o.matricula||!/^\d{3,8}$/.test(o.pin)){toast('Preencha nome, matrícula e PIN (3 a 8 dígitos)');return}
   const dup=Object.values(S.fun).find(x=>x.id!==id&&x.ativo!==false&&(String(x.pin)===o.pin||String(x.matricula)===o.matricula));
   if(dup&&o.ativo){toast(String(dup.pin)===o.pin?'PIN já usado por '+dup.nome:'Matrícula já usada por '+dup.nome);return}
@@ -337,7 +375,7 @@ async function genEsp(){
   ES.f=f;ES.rows=calcPer(f,dias,D);ES.D=D;const R=resumo(ES.rows),adm=U.perfil!=='colab';
   $('#e-out').innerHTML='<div class="kpis"><div class="kpi"><b>'+fmtMin(R.trab)+'</b><span>Horas trabalhadas</span></div><div class="kpi"><b>'+fmtMin(R.prev)+'</b><span>Horas previstas</span></div><div class="kpi"><b style="color:var(--ok)">'+fmtMin(R.ext)+'</b><span>Horas extras</span></div><div class="kpi"><b style="color:var(--er)">'+fmtMin(R.deb)+'</b><span>Débito</span></div><div class="kpi"><b>'+R.faltas+'</b><span>Faltas</span></div><div class="kpi"><b>'+fmtMin(R.atrasos)+'</b><span>Atrasos</span></div></div>'+
   '<div class="card"><div class="tw"><table><tr><th>Dia</th><th>Marcações</th><th>Trab.</th><th>Prev.</th><th>Saldo</th><th>Situação</th></tr>'+
-  ES.rows.map(r=>'<tr class="'+(adm?'clk':'')+'"'+(adm?' onclick="openDia(\''+f.id+'\',\''+r.dia+'\')"':'')+(r.wd===0?' style="background:#faf6ef"':'')+'><td><b>'+r.dia.slice(8)+'</b> <span class="sub">'+DS[r.wd]+'</span></td><td>'+(r.marks.map(hhmm).join(' · ')||'<span class="mut">—</span>')+'</td><td>'+(r.trab?fmtMin(r.trab):'')+'</td><td>'+(r.prev?fmtMin(r.prev):'')+'</td><td style="color:'+(r.saldo<0?'var(--er)':r.saldo>0?'var(--ok)':'inherit')+'">'+(r.saldo?fmtMin(r.saldo):'')+'</td><td>'+chip(r.status+(r.fer?' · '+r.fer:''),r.cls)+(r.incs.map(i=>' '+chip(i,'wn')).join(''))+(r.jf?' <span class="sub">'+esc(r.jf.tipo)+'</span>':'')+'</td></tr>').join('')+'</table></div></div>';
+  ES.rows.map(r=>'<tr class="'+(adm?'clk':'')+'"'+(adm?' onclick="openDia(\''+f.id+'\',\''+r.dia+'\')"':'')+(r.wd===0?' style="background:#faf6ef"':'')+'><td><b>'+r.dia.slice(8)+'</b> <span class="sub">'+DS[r.wd]+'</span></td><td>'+(r.marks.map(hhmm).join(' · ')||'<span class="mut">—</span>')+'</td><td>'+(r.trab?fmtMin(r.trab):'')+'</td><td>'+(r.prev?fmtMin(r.prev):'')+'</td><td style="color:'+(r.saldo<0?'var(--er)':r.saldo>0?'var(--ok)':'inherit')+'">'+(r.saldo?fmtMin(r.saldo):'')+'</td><td>'+chip(r.status+(r.fer?' · '+r.fer:''),r.cls)+(r.incs.filter(i=>i!==r.status).map(i=>' '+chip(i,'wn')).join(''))+(r.jf?' <span class="sub">'+esc(r.jf.tipo)+'</span>':'')+'</td></tr>').join('')+'</table></div></div>';
 }
 function pdfEsp(){
   if(!ES.rows){toast('Gere o espelho primeiro');return}
@@ -400,25 +438,46 @@ async function genInc(){
   (out.map(x=>'<tr class="clk" onclick="openDia(\''+x.f.id+'\',\''+x.r.dia+'\')"><td>'+fmtData(x.r.dia)+' <span class="sub">'+DS[x.r.wd]+'</span></td><td><b>'+esc(x.f.nome)+'</b></td><td>'+x.r.incs.map(i=>chip(i,x.r.cls==='er'?'er':'wn')).join(' ')+'</td><td>'+(x.r.marks.map(hhmm).join(' · ')||'—')+'</td></tr>').join('')||'<tr><td colspan="4" class="mut">Nada pendente no período. 🎉</td></tr>')+'</table></div><div class="mut" style="margin-top:8px">Toque numa linha para ajustar marcação ou justificar.</div></div>';
 }
 
+/* ---- USUÁRIOS ---- */
+async function vUsers(){
+  const s=await B.child('usuarios').once('value'),v=s.val()||{},l=Object.keys(v).map(k=>Object.assign({id:k},v[k]));
+  $('#view').innerHTML='<div class="row" style="margin-bottom:10px"><h2 style="margin:0">Usuários do sistema</h2><div class="fx"><button class="btn ac" onclick="editUser()">+ Novo usuário</button></div></div><div class="card"><div class="tw"><table><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th></th></tr>'+l.map(u=>'<tr class="clk" onclick="editUser(\''+u.id+'\')"><td><b>'+esc(u.nome)+'</b></td><td>'+esc(u.email)+'</td><td>'+chip(u.perfil,u.perfil==='master'?'ok':'')+'</td><td></td></tr>').join('')+'</table></div><div class="mut" style="margin-top:8px">Gerentes entram com e-mail e senha. Colaboradores entram com CPF e PIN (cadastrados em Funcionários).</div></div>';
+  window._US=v;
+}
+function editUser(id){
+  const u=id?window._US[id]:{perfil:'gerente'};
+  modal('<h2>'+(id?'Editar':'Novo')+' usuário</h2><label>Nome</label><input id="u-n" value="'+esc(u.nome)+'"><label>E-mail</label><input id="u-e" type="email" value="'+esc(u.email)+'"><label>Senha</label><input id="u-s" value="'+esc(u.senha)+'"><label>Perfil</label><select id="u-p"><option value="gerente"'+(u.perfil==='gerente'?' selected':'')+'>Gerente</option><option value="master"'+(u.perfil==='master'?' selected':'')+'>Master</option></select><div class="row" style="margin-top:14px"><button class="btn ac" onclick="saveUser(\''+(id||'')+'\')">Salvar</button>'+(id?'<button class="btn er" onclick="delUser(\''+id+'\')">Excluir</button>':'')+'<button class="btn gh" onclick="fechaModal()">Cancelar</button></div>');
+}
+async function saveUser(id){
+  const o={nome:$('#u-n').value.trim(),email:$('#u-e').value.trim().toLowerCase(),senha:$('#u-s').value,perfil:$('#u-p').value};
+  if(!o.nome||!/.+@.+\..+/.test(o.email)||o.senha.length<4){toast('Preencha nome, e-mail válido e senha (mín. 4)');return}
+  const dup=Object.keys(window._US).find(k=>k!==id&&window._US[k].email===o.email);if(dup){toast('E-mail já cadastrado');return}
+  await (id?B.child('usuarios/'+id):B.child('usuarios').push()).set(o);audit('salvou usuário '+o.email);fechaModal();vUsers();
+}
+async function delUser(id){
+  const masters=Object.keys(window._US).filter(k=>window._US[k].perfil==='master');
+  if(window._US[id].perfil==='master'&&masters.length<2){toast('Não é possível excluir o único Master');return}
+  if(!confirm('Excluir este usuário?'))return;await B.child('usuarios/'+id).remove();audit('excluiu usuário');fechaModal();vUsers();
+}
+
 /* ---- CONFIG / AUDITORIA ---- */
 function vCfg(){
   const c=S.cfg;
   $('#view').innerHTML='<h2>Configurações</h2><div class="card"><h3>Logo do Scan ID</h3><div class="row"><div class="fx" id="brand-logo2" style="font-size:40px">'+logoHtml()+'</div><div><input type="file" id="c-logo" accept="image/*"></div><div class="fx"><button class="btn gh sm" onclick="rmLogo()">Remover</button></div></div></div>'+
   '<div class="card"><h3>Regras de apuração</h3><div class="row"><div><label>Virada do dia (hora)</label><input type="number" id="c-co" min="0" max="12" value="'+c.corte+'"></div><div><label>Tolerância (min)</label><input type="number" id="c-to" min="0" max="30" value="'+c.tol+'"></div><div><label>Intervalo mínimo (min)</label><input type="number" id="c-im" value="'+c.intMin+'"></div><div><label>Intervalo máximo (min)</label><input type="number" id="c-iM" value="'+c.intMax+'"></div></div><div class="mut" style="margin:8px 0">Virada do dia: marcações antes dessa hora (ex.: 02:00) contam para o dia anterior — necessário para o fechamento da casa.</div><button class="btn ac" onclick="saveCfg()">Salvar regras</button></div>'+
-  '<div class="card"><h3>Senha Master</h3><div class="row"><div><input type="password" id="c-ps" placeholder="Nova senha (mín. 4)"></div><div class="fx"><button class="btn gh" onclick="saveSenha()">Trocar</button></div></div></div>';
+  '';
   $('#c-logo').addEventListener('change',e=>{const fl=e.target.files[0];if(!fl)return;const im=new Image();im.onload=()=>{const h=120,w=Math.round(im.width*h/im.height),cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);B.child('config/logo').set(cv.toDataURL('image/png')).then(()=>{toast('Logo salva');setTimeout(vCfg,300)})};im.src=URL.createObjectURL(fl)});
 }
 async function rmLogo(){await B.child('config/logo').set('');S.cfg.logo='';toast('Logo removida');vCfg()}
 async function saveCfg(){await B.child('config').update({corte:+$('#c-co').value||0,tol:+$('#c-to').value||0,intMin:+$('#c-im').value||0,intMax:+$('#c-iM').value||0});audit('alterou regras');toast('Salvo')}
-async function saveSenha(){const p=$('#c-ps').value;if(p.length<4){toast('Mínimo 4 caracteres');return}await B.child('config/masterSenha').set(p);audit('trocou senha master');$('#c-ps').value='';toast('Senha alterada')}
+async function saveSenhaX(){const p=$('#c-ps').value;if(p.length<4){toast('Mínimo 4 caracteres');return}await B.child('config/masterSenha').set(p);audit('trocou senha master');$('#c-ps').value='';toast('Senha alterada')}
 async function vAud(){
   $('#view').innerHTML='<h2>Auditoria</h2><div class="card"><div class="mut">Carregando…</div></div>';
   const s=await B.child('auditoria').orderByKey().limitToLast(120).once('value'),l=Object.values(s.val()||{}).reverse();
   $('#view').innerHTML='<h2>Auditoria</h2><div class="card"><div class="tw"><table><tr><th>Quando</th><th>Quem</th><th>Ação</th></tr>'+l.map(a=>{const d=new Date(a.ts);return '<tr><td>'+pad(d.getDate())+'/'+pad(d.getMonth()+1)+' '+hhmm(a.ts)+'</td><td>'+esc(a.por)+'</td><td>'+esc(a.acao)+'</td></tr>'}).join('')+'</table></div></div>';
 }
 
-renderKiosk();
-if('serviceWorker' in navigator){}
+boot();
 </script>
 </body>
 </html>
